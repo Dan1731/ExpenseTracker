@@ -27,8 +27,7 @@ def add_category():
     
     if request.method == "POST":
         category_name = request.form.get('category_name')
-        print(f"CATEGORY: {category_name}")
-        
+
         category_exists_query = text("""
         SELECT EXISTS (
             SELECT 1
@@ -38,33 +37,30 @@ def add_category():
             LOWER(expense_cats.name) = LOWER(TRIM(:cat_name)) AND expense_cats.user_id IS NULL
         )
         """)
-        
+
         existing_category = db.session.execute(
             category_exists_query,
             {"cat_name" : category_name, "user_id" : user_id}
         ).scalar()
-        
-        if existing_category: # Check that the category doesn't already exist in expense_cats
-            error_message = "That category already exists. Please try again!"
+
+        if existing_category or category_name == "": # Check that the category doesn't already exist in expense_cats
+            error_message = "There is a problem with that Category name. Please try again!"
             return render_template("AddExpense/add_category.html",
                             category_name=category_name,
                             error_message=error_message)
-        
+
         add_category_query = text("""
         INSERT INTO expense_cats (name, user_id) VALUES (:cat_name, :user_id)
         """)
-        
+
         try:
             db.session.execute(add_category_query, {"cat_name" : category_name, "user_id" : user_id})
             db.session.commit()
-            print("Added new category name!")
-            print(f"Added category {category_name}")
             return render_template("AddExpense/add_category.html", success_message="Category Added!")
         except Exception as e:
             db.session.rollback()
             print(f"Unexpected error occurred! {e}")
-        
-        
+
     else:
         return render_template("AddExpense/add_category.html")
 
@@ -82,9 +78,9 @@ def add_expense():
     FROM users
     WHERE users.username = :username
     """)
-    
+
     user_id = db.session.execute(user_id_query, {"username" : username}).scalar()
-    
+
     categories_query = text("""
     SELECT expense_cats.name, expense_cats.id
     FROM expense_cats
@@ -93,7 +89,7 @@ def add_expense():
     """) # Categories that only the logged in user should have access to
 
     categories = db.session.execute(categories_query, {"user_id" : user_id}).mappings().all()
-    
+
     if request.method == "POST":
 
         # get information from our form
@@ -120,7 +116,7 @@ def add_expense():
         if not error_message:
             if not exp_amount:
                 error_message = "Expense amount is required. Please try again"
-        
+
             else:
                 try:
                     amount = Decimal(exp_amount)
@@ -132,7 +128,7 @@ def add_expense():
         if not error_message:
             if not exp_cat_id:
                 error_message = "An expense category is required! Please select one from the list"
-        
+
         # date validation
         if not error_message:
             if not exp_date:
@@ -153,7 +149,7 @@ def add_expense():
             expense_amount=exp_amount,
             expense_cat=exp_cat_id,
             expense_date=exp_date)
-        
+
         expense = ExpenseTrans(
             amount=amount,
             title=exp_title,

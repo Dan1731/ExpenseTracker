@@ -8,7 +8,8 @@
 <h1>Create a New Category</h1>
 <div class="expense-card">
     <form method="POST">
-            <button type="submit" class="button button-primary">Add Category</button>
+        <input type="text" id="category_name" name="category_name" value= "{{ category_name or ''}}" placeholder="Enter New Category Name" maxlength="50">
+        <button type="submit" class="button button-primary">Add Category</button>
     </form>
     {% if error_message %}
     <div class="error-message">

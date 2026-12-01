@@ -1,36 +1,51 @@
-/* Body */
-* { box-sizing: border-box; }
-
-body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    color: #28352f;
-    background: #f6f7f5;
-}
-
-/* Dashboard */
 .dashboard {
-    width: 92%;
-    min-width: 1200px;
-    margin: 30px auto;
-}
-
-/* Header */
-.page-header {
+    width: 1500px;
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
-    margin-bottom: 20px;
+    text-align: center;
+    margin-left: 360px;
 }
 
-.page-header h1 {
-    margin: 8px 0 0;
-    font-size: 35px;
-    font-weight: 600;
+.charts {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
 }
 
-.page-subtitle {
-    margin: 0;
-    color: #4e7665;
-    font-size: 12px;
-    text-transform: uppercase;
+.filter-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    font-weight: bold;
+    align-items: center;
+    margin-bottom: 10px;
 }
+
+.filter-row input {
+    width: 150px;
+    padding: 6px;
+    height: 35px;
+}
+
+.filter-row select {
+    width: 150px;
+    padding: 6px;
+    height: 35px;
+}
+
+.button {
+    font: inherit; font-size: 12px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px; cursor: pointer; height: 35px;}
+.button:hover { border-color: var(--muted); }
+
+.button-primary {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+    font-weight: 500; padding: 7px 11px;
+    border-radius: 8px;
+    align-self: flex-end;
+}
+.button-primary:hover { background: #162520; }

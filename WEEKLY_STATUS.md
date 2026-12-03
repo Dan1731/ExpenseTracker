@@ -29,6 +29,59 @@ At the time of this report:
 ---
 
 ## Reporting Period
+**Week:** 10 <br>
+**Meeting Held:** Yes <br>
+**Date:** December 2, 2026 <br>
+Team met over Zoom to record the final presentation (Project Milestone 7). The live demo is in an earlier recording that will be submitted alongside this one. <br>
+ 
+The team recorded the final presentation for Penny, the personal expense tracking app. The presentation covered:
+ 
+- **Overview:** Why we built Penny: it helps users categorize, organize and understand their spending in one place, and its visual reports reduce the mental effort of tracking expenses.
+- **Features:** User registration and sign-in, adding expenses and custom categories, a central Expense Table, financial summary cards (Total Expenses, Transactions, Largest Expense), dashboard reports and a profile page for updating user information.
+- **Spending Dashboard:** The Plotly charts are now on the dashboard page: a stacked bar chart and a pie chart of expenses by category, plus a total-spent header. The filter bar now has Start Date, End Date, Min Amount, Max Amount, an Expense Category dropdown and an Apply Filters button.
+- **System architecture:** HTML/CSS/JavaScript front end with Jinja templates, a Flask (Python) back end with routes for each page, and a SQLite database with users, expenses and categories tables.
+- **Architecture design:** Penny is a single (monolithic) Flask app with one blueprint per feature, organized as MVC. The models are in models.py, the views are Jinja templates filled with database data, and the controllers are the routes, grouped into blueprints (e.g., add expense and add category together, login and profile together).
+- **Implementation:** The work fell into three areas. Authentication covers dynamic sign-in/sign-up, password validation and unique username/email checks. Expense management covers the user session expense table, the expense and category forms, calculated summary cards and dashboard reporting. Testing covers automated registration tests, database validation, math unit tests and user session testing.
+- **Retrospective:** What worked well, what could improve, and possible future enhancements.
+ 
+---
+ 
+## Completed Tasks
+ 
+- Final presentation slides and recording (Project Milestone 7)
+ 
+---
+ 
+## Planned Final Tasks to Wrap Up Project
+- Submit the presentation recording together with the earlier live demo recording
+- Clean up per-user expenses so each signed-in user only sees their own data, not every user's expenses
+ 
+---
+ 
+## Blockers and Issues
+- Per-user data is still in progress. Expenses aren't scoped to the logged-in user yet, so a user can currently see every user's expenses. The team is working on filtering by the session's user and checking it with unit tests.
+- Live demo is in a separate recording. The final presentation refers back to the earlier demo recording, so both need to be submitted together.
+ 
+---
+ 
+## Retrospective Highlights
+- **Major technical challenges:** Duplicate registrations (solved with validation and database uniqueness), scope and changing plans (followed the MVP), and dashboard visuals (layout issues and choosing the right reports, solved by researching the best options).
+- **What worked well:** Weekly Monday meetings to discuss progress, answer questions and set priorities. Splitting the app into separate pages let everyone work on features in parallel without many bottlenecks.
+- **What could improve:** Break larger tasks into smaller milestones, leave more time for final and integration testing, and better balance UX design work with core functionality and unit testing.
+- **Future enhancements:** More dashboard reports and views, importing real transactions from a bank instead of entering them by hand, and tracking income (cash in) as well as expenses.
+ 
+## Individual Contributions This Week
+- **Layce Smith:**
+  - Presented future enhancements and the live demonstration overview (register/sign in, dashboard, expense table, adding categories and expenses, profile page).
+- **Miles Devine:**
+  - Presented the app overview, why Penny, what Penny does and the system architecture overview.
+  - Put the Plotly bar and pie charts and the filter bar on the Spending Dashboard.
+- **Claudia Vargas:**
+  - Presented key features implementation, the Trello task board, major technical challenges, what worked well and what could improve.
+
+---
+
+## Reporting Period
 **Week:** 9 <br>
 **Meeting Held:** No <br>
 **Date:** November 23, 2026 <br>

@@ -55,8 +55,20 @@ def create_app(test_config=None):
     # User goes to expense table for now when sign in successful.
     @app.route("/expenses")
     def expenses():
-        print("Session username:", session.get("username"))
-        print("Session user ID:", session.get("user_id"))
+        
+        if 'username' not in session: # Send back to login screen if the username is not present in the session variable
+            return redirect(url_for("login_route.home"))
+
+        username = session.get('username')
+
+        user_id_query = text("""
+        SELECT users.id
+        FROM users
+        WHERE users.username = :username
+        """)
+
+        user_id = db.session.execute(user_id_query, {"username" : username}).scalar()
+
         # Default fiilters:
         filtered_category = request.args.get("category", "all")
         start_date = request.args.get("start_date", "")
@@ -78,6 +90,9 @@ def create_app(test_config=None):
         # Search expenses by title.
         if search_title:
             expense = expense.where(ExpenseTrans.title.ilike(f"%{search_title}%"))
+        
+        # Only show expenses that belong to the signed in user
+        expense = expense.where(ExpenseTrans.user_id == user_id)
 
         expenses = db.session.execute(expense).scalars().all()
         categories = db.session.execute(db.select(ExpenseCat.name, ExpenseCat.id)).mappings().all()

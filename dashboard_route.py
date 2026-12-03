@@ -94,7 +94,7 @@ def dashboard_view():
     )
     fig.update_layout(barmode='stack',
                         xaxis={'categoryorder' : 'total ascending'},
-                        title_text='Expenses by Category',
+                        title_text='Total Expenses by Category',
                         title_x=0.5)
 
     fig.update_traces(marker_line_color="black",marker_line_width=1)
@@ -106,9 +106,10 @@ def dashboard_view():
         names='cat_name',
         color='cat_name',
         labels={'cat_name': 'Category', 'amount': 'Category Expense Total ($)'},
-        category_orders={'cat_name': legend_order},
-        title='Expenses by Category'
+        category_orders={'cat_name': legend_order}
     )
+    
+    pie_fig.update_layout(title_text='Share of Total Expenses by Category (%)', title_x=0.5)
 
     pie_fig.update_traces(marker_line_color="black",marker_line_width=1)
     piechart_html = pie_fig.to_html(full_html=False, include_plotlyjs=True)

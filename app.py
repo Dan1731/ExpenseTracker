@@ -55,6 +55,8 @@ def create_app(test_config=None):
     # User goes to expense table for now when sign in successful.
     @app.route("/expenses")
     def expenses():
+        print("Session username:", session.get("username"))
+        print("Session user ID:", session.get("user_id"))
         # Default fiilters:
         filtered_category = request.args.get("category", "all")
         start_date = request.args.get("start_date", "")

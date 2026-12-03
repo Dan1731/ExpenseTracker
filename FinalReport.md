@@ -14,8 +14,15 @@ Penny - An Expense Tracker for College Students
 
 - Project tracker (instructor can access): [Trello Board](https://trello.com/b/lYcot71x)
 - Version control repository (instructors have access): [GitHub Repo](https://github.com/Dan1731/ExpenseTracker)
-- 5-minute customer demo video: [Demo Video](TODO-add-demo-video-link)
-- Public deployment site: [Penny Deployment](TODO-add-deployment-link)
+- 5-minute customer demo video: [Demo Video]
+
+## Installing and using Penny
+
+1) Start by cloning the repository so that you have your own local copy.
+2) Once you have your local copy, run the set-up script using the command `source ./setup.sh`. This will create a virtual environment if one does not exist and use pip to install all of the necessary dependencies.
+3) Next, from the home directory, run the app using the command `flask run`.
+4) Now that the app is running, go ahead and create an account. Make sure that you choose a strong password.
+5) Once you are signed in you are ready to start adding and tracking your expenses. Remember to sign out when you're done!
 
 ## Repository Readiness
 

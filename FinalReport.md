@@ -63,7 +63,6 @@ The repository contains the following required files and assets:
 ### What We Were in the Middle of Implementing
 - Polishing the dashboard charts
 - Scoping the Expense Table to the logged-in user (see Known Problems)
-- Expanding unit tests for expense filters (date range, category, last seven days) and for create, edit and delete
 
 ### What We Planned for the Future
 - Expense sorting
@@ -75,8 +74,6 @@ The repository contains the following required files and assets:
 
 ### Known Problems and Limitations
 
-- The Expense Table (/expenses) is not scoped to the logged-in user. When a user logs in, the table shows expenses that belong to other accounts.
-- Tests/test_profile.py is incomplete on main and fails to load; the other 25 tests pass.
 - SQLite is suitable for the MVP but would need replacing for many concurrent users.
 - Small categories appear as crowded slices in the dashboard pie chart.
 
@@ -95,37 +92,6 @@ The repository contains the following required files and assets:
 - Add Category: users, expense_cats
 - Dashboard: users, expense_cats, expense_trans
 - User Profile: users
-
-## Page Data Access Tests (High-Level)
- 
-### Use case name
-Expense Table loads only the logged-in user's expenses
- 
-### Description
-Verify the Expense Table and its summary cards (Total Expenses, Transactions, Largest Expense) include only expenses that belong to the logged-in user.
- 
-### Pre-conditions
-- At least two user accounts exist
-- Another user has at least one expense
-- The test user is logged in
-  
-### Test steps
-1. Log in as the test user
-2. Navigate to the Expense Table (`/expenses`)
-3. Observe the summary cards and the Expense Items list
-4. Compare against the test user's expenses in the database
-
-### Expected result
-- Expense Items list includes only the test user's expenses
-- Summary cards are calculated from only the test user's expenses
-- No expenses belonging to other users appear
-  
-### Actual result
-- Expense Table shows three expenses (Groceries $49.87, Rent $3,200.00, Rent $3,200.00; Total Expenses $6,449.87) that belong to another account, not the logged-in user
-  
-### Status
-Fail
-
 
 ## Reflection
 

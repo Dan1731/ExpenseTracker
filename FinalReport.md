@@ -14,7 +14,7 @@ Penny - An Expense Tracker for College Students
 
 - Project tracker (instructor can access): [Trello Board](https://trello.com/b/lYcot71x)
 - Version control repository (instructors have access): [GitHub Repo](https://github.com/Dan1731/ExpenseTracker)
-- 5-minute customer demo video: [Demo Video] <video src="video2994686868 (2).mp4" width="600" controls></video>
+- 5-minute customer demo video: video2994686868 (2).mp4 <-- in repository
 
 ## Installing and using Penny
 
